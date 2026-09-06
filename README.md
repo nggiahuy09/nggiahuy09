@@ -1,7 +1,16 @@
 <h1 align="center">Nguyen Gia Huy</h1>
 
+<!--
+  Drop your pixel art here. Commit the image into this repo (e.g. assets/avatar.png)
+  and uncomment the block below.
+
 <p align="center">
-  Mobile developer &middot; Ho Chi Minh City
+  <img alt="" src="assets/avatar.png" width="120" />
+</p>
+-->
+
+<p align="center">
+  Mobile Developer &middot; Flutter &amp; Dart &middot; Ho Chi Minh City
 </p>
 
 <p align="center">
@@ -13,56 +22,118 @@
   </a>
 </p>
 
+<p align="center">
+  <sub>Two years of production Flutter across corporate travel and merchant payments.<br />
+  I like the tedious parts: safe payment retries, traceable incidents, the missing 400ms.</sub>
+</p>
+
 ---
 
-I mostly write Flutter, and I've been picking up Swift over the past year. Right now
-most of my time goes into a UI kit for Flutter. I kept copying the same theme setup
-into every new project and getting it slightly wrong each time, so I pulled it out
-into its own package.
+## Work
 
-## Currently building
+### Xperise &nbsp;·&nbsp; corporate travel &amp; expense
 
-- **[ngh09_ui_kit](https://github.com/nggiahuy09/ngh09_ui_kit)** — a Material 3 UI kit and design system for Flutter. Still adding components.
-- Learning Swift and SwiftUI properly, rather than just enough to ship one screen.
+<sub>`Flutter` `BLoC` `GraphQL` `Drift` `Firebase` `P2C2P`</sub>
 
-## Selected work
+- Own trip planning, hotel booking, approval and expense modules end to end, Figma handoff to release
+- Multi-destination trips, car rental, cost-center allocation, policy checks, per-km claims
+- Built the P2C2P payment and OTP flow — retries, idempotency, reconciliation. Payment failures down ~20%
 
-**[ngh09_ui_kit](https://github.com/nggiahuy09/ngh09_ui_kit)** · Dart · Flutter · MIT
-Colors, spacing, radii and text styles live in one token layer. Widgets read them
-through `context.colors`, `context.spacing` and friends, so changing a theme means
-editing one file instead of hunting for hex codes across the app. Light and dark
-themes both come from the same tokens. There's a runnable example app in `example/`
-and the component roadmap is in `PLAN.md`.
+### XPay &nbsp;·&nbsp; merchant payment suite
 
-**[keyboard_shop](https://github.com/nggiahuy09/keyboard_shop)** + **[keyboard_shop_admin](https://github.com/nggiahuy09/keyboard_shop_admin)** · Dart · Firebase
-A mechanical keyboard store app and a separate admin app for managing the catalog,
-both running on the same Firebase project. I built these to learn how to structure an
-app around a real backend instead of mock data.
+<sub>`Flutter` `BLoC` `Dio` `NFC` `GoRouter`</sub>
 
-**[IncomeApp](https://github.com/nggiahuy09/IncomeApp)** · Swift
-A small app for tracking income. The first thing I wrote entirely in Swift, mainly to
-get comfortable with the language and Xcode.
+- Card payments across manual PAN entry, QR scan and contactless NFC tap
+- Idempotency keys, refunds, rate-limit retry handling, session-expiry enforcement
+- Companion Android tool that personalizes contactless cards over NFC via platform channels, with non-destructive diagnostics for cards already in the field
 
-## Why the UI kit
+<sub>Both at <b>UTS &ndash; Universal Travel Solutions Network</b>, Mar 2025 &ndash; present. Company code, so no repo links.</sub>
 
-Every Flutter project I started began the same way: copy the theme file from the last
-one, rename a few things, then spend the next month sprinkling hardcoded colors around
-because the theme didn't cover some case. The kit is my attempt to stop doing that.
-Two layers of tokens, one semantic layer on top, and a rule that widgets never see a
-raw hex value. It took longer to set up than I expected and has saved me time since.
+<details>
+<summary><sub><b>Earlier</b> &nbsp;·&nbsp; Vi Dieu Technology, intern, Jun 2024 &ndash; Feb 2025</sub></summary>
+
+<br />
+
+- Flutter features for iOS and Android; widget-tree efficiency and low-end-device performance
+- Google Maps SDK integration — markers, permissions and local persistence, each breaking differently per platform
+- Analytics instrumentation, QA, release validation, App Store and Play submissions
+
+</details>
+
+---
+
+## Side projects
+
+| Project | Stack | |
+|---|---|---|
+| **[ngh09_ui_kit](https://github.com/nggiahuy09/ngh09_ui_kit)** | Dart · Flutter · MIT | Material 3 UI kit and design system |
+| **[keyboard_shop](https://github.com/nggiahuy09/keyboard_shop)** + **[admin](https://github.com/nggiahuy09/keyboard_shop_admin)** | Dart · Firebase | Keyboard store app and its catalog admin |
+| **[IncomeApp](https://github.com/nggiahuy09/IncomeApp)** | Swift | Small income tracker, my first all-Swift app |
+
+<details>
+<summary><sub>More on <b>ngh09_ui_kit</b></sub></summary>
+
+<br />
+
+Colors, spacing, radii and text styles live in one token layer. Widgets read them through
+`context.colors`, `context.spacing` and friends, so changing a theme means editing one file
+instead of hunting for hex codes.
+
+I started it because every project I opened began by copying the theme file from the last one
+and getting it slightly wrong. Runnable example in `example/`, roadmap in `PLAN.md`.
+
+</details>
+
+---
 
 ## Tools
 
-<p>
+<table>
+<tr>
+<td><sub><b>Core</b></sub></td>
+<td>
   <img alt="Flutter" src="https://img.shields.io/badge/Flutter-D97757?style=flat-square&logo=flutter&logoColor=F0EEE6" />
   <img alt="Dart" src="https://img.shields.io/badge/Dart-D97757?style=flat-square&logo=dart&logoColor=F0EEE6" />
-  <img alt="Swift" src="https://img.shields.io/badge/Swift-D97757?style=flat-square&logo=swift&logoColor=F0EEE6" />
-  <img alt="SwiftUI" src="https://img.shields.io/badge/SwiftUI-D97757?style=flat-square&logo=swift&logoColor=F0EEE6" />
+  <img alt="BLoC" src="https://img.shields.io/badge/BLoC-D97757?style=flat-square&logoColor=F0EEE6" />
+  <img alt="Clean Architecture" src="https://img.shields.io/badge/Clean%20Architecture-D97757?style=flat-square&logoColor=F0EEE6" />
+</td>
+</tr>
+<tr>
+<td><sub><b>Data</b></sub></td>
+<td>
+  <img alt="GraphQL" src="https://img.shields.io/badge/GraphQL-8C8B86?style=flat-square&logo=graphql&logoColor=F0EEE6" />
+  <img alt="REST" src="https://img.shields.io/badge/REST%20%2F%20Dio-8C8B86?style=flat-square&logoColor=F0EEE6" />
+  <img alt="Drift" src="https://img.shields.io/badge/SQLite%20%2F%20Drift-8C8B86?style=flat-square&logo=sqlite&logoColor=F0EEE6" />
   <img alt="Firebase" src="https://img.shields.io/badge/Firebase-8C8B86?style=flat-square&logo=firebase&logoColor=F0EEE6" />
-  <img alt="Java" src="https://img.shields.io/badge/Java-8C8B86?style=flat-square&logo=openjdk&logoColor=F0EEE6" />
-  <img alt="C++" src="https://img.shields.io/badge/C%2B%2B-8C8B86?style=flat-square&logo=cplusplus&logoColor=F0EEE6" />
-  <img alt="Git" src="https://img.shields.io/badge/Git-8C8B86?style=flat-square&logo=git&logoColor=F0EEE6" />
-</p>
+</td>
+</tr>
+<tr>
+<td><sub><b>Native</b></sub></td>
+<td>
+  <img alt="Swift" src="https://img.shields.io/badge/Swift-8C8B86?style=flat-square&logo=swift&logoColor=F0EEE6" />
+  <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-8C8B86?style=flat-square&logo=kotlin&logoColor=F0EEE6" />
+  <img alt="NFC" src="https://img.shields.io/badge/NFC-8C8B86?style=flat-square&logoColor=F0EEE6" />
+  <img alt="Platform Channels" src="https://img.shields.io/badge/Platform%20Channels-8C8B86?style=flat-square&logoColor=F0EEE6" />
+</td>
+</tr>
+<tr>
+<td><sub><b>Delivery</b></sub></td>
+<td>
+  <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-8C8B86?style=flat-square&logo=githubactions&logoColor=F0EEE6" />
+  <img alt="Fastlane" src="https://img.shields.io/badge/Fastlane-8C8B86?style=flat-square&logo=fastlane&logoColor=F0EEE6" />
+  <img alt="App Store Connect" src="https://img.shields.io/badge/App%20Store%20Connect-8C8B86?style=flat-square&logo=appstore&logoColor=F0EEE6" />
+  <img alt="Play Console" src="https://img.shields.io/badge/Play%20Console-8C8B86?style=flat-square&logo=googleplay&logoColor=F0EEE6" />
+</td>
+</tr>
+</table>
+
+---
+
+## Education
+
+**VNUHCM &ndash; University of Science** &nbsp;·&nbsp; BSc Software Engineering, 2021&ndash;2025 &nbsp;·&nbsp; GPA 3.56 / 4.00
+
+---
 
 ## Reach me
 
