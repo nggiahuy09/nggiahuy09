@@ -46,8 +46,9 @@
 - Card payments across manual PAN entry, QR scan and contactless NFC tap
 - Idempotency keys, refunds, rate-limit retry handling, session-expiry enforcement
 - Companion Android tool that personalizes contactless cards over NFC via platform channels, with non-destructive diagnostics for cards already in the field
+- **[xpay-payment-sdk](https://github.com/nggiahuy09/xpay-payment-sdk)** — drop-in checkout SDK for Flutter, also shipped as an Android AAR and an iOS Swift package. It owns the card step: NFC tap, QR scan, one-time code, manual entry or linked card, OTP / PIN verification, failure recovery and corporate-wallet collection, then hands the host app a single result
 
-<sub>Both at <b>UTS &ndash; Universal Travel Solutions Network</b>, Mar 2025 &ndash; present. Company code, so no repo links.</sub>
+<sub>Both at <b>UTS &ndash; Universal Travel Solutions Network</b>, Mar 2025 &ndash; present. Mostly company code; the payment SDK is the public piece.</sub>
 
 <details>
 <summary><sub><b>Earlier</b> &nbsp;·&nbsp; Vi Dieu Technology, intern, Jun 2024 &ndash; Feb 2025</sub></summary>
@@ -64,11 +65,12 @@
 
 ## Side projects
 
-| Project | Stack | |
-|---|---|---|
-| **[ngh09_ui_kit](https://github.com/nggiahuy09/ngh09_ui_kit)** | Dart · Flutter · MIT | Material 3 UI kit and design system |
-| **[keyboard_shop](https://github.com/nggiahuy09/keyboard_shop)** + **[admin](https://github.com/nggiahuy09/keyboard_shop_admin)** | Dart · Firebase | Keyboard store app and its catalog admin |
-| **[IncomeApp](https://github.com/nggiahuy09/IncomeApp)** | Swift | Small income tracker, my first all-Swift app |
+| Project                                                                                                                               | Stack                 |                                                                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **[ngh09_ui_kit](https://github.com/nggiahuy09/ngh09_ui_kit)**                                                                        | Dart · Flutter · MIT  | Material 3 UI kit and design system                                                                                                                          |
+| **[popomomo](https://github.com/nggiahuy09/popomomo)**                                                                                | Dart · Flutter · Bloc | Pomodoro timer with focus stats, calendar and a year heatmap                                                                                                 |
+| **[keyboard_shop](https://github.com/nggiahuy09/keyboard_shop)** + **[admin](https://github.com/nggiahuy09/keyboard_shop_admin)**     | Dart · Firebase       | Keyboard store app and its catalog admin                                                                                                                     |
+| **[IncomeApp](https://github.com/nggiahuy09/IncomeApp)** + **[currency_convertor](https://github.com/nggiahuy09/currency_convertor)** | Swift · SwiftUI       | Learning native iOS: local storage, then `async/await` networking. Log in **[swift_learning_journey](https://github.com/nggiahuy09/swift_learning_journey)** |
 
 <details>
 <summary><sub>More on <b>ngh09_ui_kit</b></sub></summary>
