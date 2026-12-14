@@ -10,9 +10,9 @@
   <a href="https://github.com/nggiahuy09"><img alt="GitHub @nggiahuy09" src="https://img.shields.io/badge/%40nggiahuy09-262624?style=flat-square&amp;logo=github&amp;logoColor=white" /></a>
 </p>
 
-I've spent the past two years building Flutter apps for corporate travel and merchant payments.
-One of my favorite problems is making **Retry** safe when a payment goes through but the
-phone loses its connection before the response arrives.
+I've been building Flutter apps since 2024, mostly for corporate travel and payments.
+I like figuring out what the **Retry** button should do when a payment goes through
+but the phone never gets a response.
 
 ## Experience
 
@@ -20,89 +20,96 @@ phone loses its connection before the response arrives.
 
 **Mobile Developer** &nbsp;·&nbsp; Mar 2025 – Present
 
-I work on both sides of a business trip, from the employee's travel request in Xperise to the
-driver collecting the fare in XPay. I take features from Figma handoff through release.
+I build **Xperise** for employees booking business trips and **XPay** for merchants and
+drivers collecting payments. I take features from the first Figma designs through release.
 
-I built a network logging service for **Xperise and XPay** and deployed **Grafana** to
-investigate production issues. I compare API response times and status codes with business
-events, device details, and app versions to trace failed payments and missed ride requests.
+I built a network logging service for both apps and set up **Grafana** on our own
+infrastructure. When a payment fails, I can follow the checkout steps alongside API
+response times and status codes, then check whether the issue is specific to a device
+model or app version.
 
 #### Xperise · Corporate travel and expenses
 
 `Flutter` `BLoC` `GraphQL` `Drift` `Firebase` `P2C2P`
 
-- **Trip planning.** Built multi-destination itineraries with hotel bookings and car rentals. Travelers can split costs across cost centers and check company policy before submitting a trip.
-- **Approvals.** Added checks that block overlapping hotel bookings and show the final approver any room rate changes before payment.
-- **Expenses.** Built mileage claims and gave approvers a breakdown of expenses by currency, along with the applicable policy, budget, and approval history.
-- **Payments.** Integrated P2C2P checkout and OTP verification for flight and hotel bookings. Adding safe retries and reconciling payment status helped cut **payment failures by about 20%**.
+- Built a **multi-destination trip planner** for hotel bookings and car rentals. Employees can split costs across cost centers and check company policy before submitting a trip.
+- Blocked overlapping hotel bookings at approval time. If a room rate changes while a request is pending, the final approver sees the new price before paying.
+- Added mileage claims and an expense review screen with totals by currency, budget details, and approval history.
+- Integrated P2C2P checkout and OTP verification for flights and hotels. Safer retries and payment reconciliation helped reduce **payment failures by about 20%**.
 
 #### XPay · Merchant payments and ride dispatch
 
 `Flutter` `BLoC` `Dio` `GoRouter` `Kotlin` `NFC`
 
-- **Merchant checkout.** Added refunds and card payments by NFC tap, QR scan, or manual entry. Handled expired sessions and used `Retry-After` to retry a rate-limited request at most once.
-- **Corporate wallet.** Implemented both ends of the payment flow. The driver displays a QR code in XPay, and the rider scans it in Xperise to review the fare and confirm payment.
-- **Ride dispatch.** Added incoming ride alerts outside the map screen and logged GPS availability and app permissions to help diagnose missed requests.
+- Built both sides of **corporate wallet payments**. The driver shows a QR code in XPay. The passenger scans it in Xperise, checks the fare, and confirms payment.
+- Added card payments by NFC tap, QR scan, or manual entry, plus refunds and session expiry handling. For rate limits, the app retries once if the server's `Retry-After` delay is three seconds or less.
+- Made ride alerts visible when drivers leave the map screen. If a driver misses a request, I can check the logs for GPS status and notification permissions at the time.
 
 #### [XPay Payment SDK](https://github.com/nggiahuy09/xpay-payment-sdk) · Partner checkout
 
-- Built a Flutter checkout SDK and packaged it as an **Android AAR** and an **iOS Swift package**. It supports five ways to pay by card, including one-time codes and linked cards, handles OTP or PIN verification, and returns a single result to the host app.
-- Designed the retry logic to prevent duplicate charges. After a timeout, the SDK reuses the same idempotency key for the same card. After a confirmed decline, the next attempt gets a new key.
+- Built a Flutter checkout SDK and packaged it as an **Android AAR** and a **Swift package** for iOS. It supports five card entry methods, including one-time codes and linked cards. The SDK handles OTP or PIN verification and returns one result to the host app.
+- To prevent duplicate charges, the SDK reuses the idempotency key when it resends the same request after a timeout. A new NFC tap or a fresh attempt after a decline gets a new key.
 
 #### XPAY Card Kit · Android NFC tooling
 
-- Connected Flutter to Android's NFC APIs through Kotlin platform channels to personalize MIFARE Classic 1K cards. Scanning the printed QR code first reduces **two NFC taps to one**.
-- Added a chip ID check to catch card swaps before writing. The app reads the data back before confirming success and flags partially written cards for staff to set aside.
+- Built an Android app for staff to personalize MIFARE Classic 1K cards. Scanning the printed QR code first cuts the process from **two NFC taps to one**.
+- Connected Flutter to the Kotlin NFC code through platform channels. The app checks the chip ID before writing, reads the data back to verify it, and flags partially written cards so staff can set them aside.
 
 ### Vi Dieu Technology
 
 **Mobile Developer Intern** &nbsp;·&nbsp; Jun 2024 – Feb 2025
 
-- Built Flutter features for Android and iOS and reduced unnecessary widget rebuilds on lower-end devices.
+- Built Flutter features for Android and iOS and reduced unnecessary widget rebuilds on low-end phones.
 - Integrated Google Maps, including markers, location permissions, and local storage.
 - Added analytics events, tested release builds with QA, and helped submit updates to the App Store and Google Play.
 
+## How I use AI
+
+I use **Claude Design** to create and maintain the design system. When I handle product
+design myself, I map out the business workflow and sketch the screens there, then build a
+clickable prototype in **Claude Artifacts**. Walking through it helps me spot awkward
+steps before I write any Flutter code.
+
+In **Claude Code**, I use project-specific skills to review pull requests, spot regressions,
+and draft release notes. On payment changes, I check for cases where the code treats a
+timeout as a decline. The first charge may already have gone through.
+
+I also use Claude to document business rules and design decisions. When the code changes,
+I update those notes so the team can see what changed and why.
+
+I connected Claude Code to a **local MCP server** for task management. When I'm away from
+my desk, I can check on a task in Claude and pick up where I left off on another device.
+
+## Tech stack
+
+| Area              | Technologies                                                       |
+| ----------------- | ------------------------------------------------------------------ |
+| **Mobile**        | Flutter, Dart, BLoC, GoRouter, Clean Architecture                  |
+| **Data**          | GraphQL, REST, Dio, SQLite, Drift, Firebase                        |
+| **Native**        | Kotlin, Swift, SwiftUI, NFC, Flutter platform channels             |
+| **Observability** | Self-hosted Grafana, API logs, business events, device diagnostics |
+| **Delivery**      | GitHub Actions, Fastlane, App Store Connect, Google Play Console   |
+
 ## Side projects
 
-| Project | What I built | Stack |
-| --- | --- | --- |
-| [**ngh09_ui_kit**][kit] | A Material 3 component library with shared design tokens. | Flutter · Dart |
-| [**popomomo**][pomodoro] | A Pomodoro timer with focus stats, a calendar, and a yearly heatmap. | Flutter · BLoC |
-| [**keyboard_shop**][store] · [Admin][admin] | A keyboard storefront and a companion app for managing the catalog. | Dart · Firebase |
-| [**IncomeApp**][income] · [**currency_convertor**][currency] | Two native iOS projects exploring local storage and `async/await` networking. [Learning notes][swift] | Swift · SwiftUI |
+| Project                                                      | What I built                                                                                                                 | Stack           |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| [**ngh09_ui_kit**][kit]                                      | A Material 3 component library with shared design tokens.                                                                    | Flutter · Dart  |
+| [**popomomo**][pomodoro]                                     | A Pomodoro timer with focus stats, a calendar, and a yearly heatmap.                                                         | Flutter · BLoC  |
+| [**keyboard_shop**][store] · [Admin][admin]                  | A keyboard storefront and a companion app for managing the catalog.                                                          | Dart · Firebase |
+| [**IncomeApp**][income] · [**currency_convertor**][currency] | An income tracker with local storage and a currency converter that fetches rates with `async/await`. [Learning notes][swift] | Swift · SwiftUI |
 
 <details>
 <summary><strong>Why I built ngh09_ui_kit</strong></summary>
 
-I kept starting Flutter projects by copying the last project's theme file and getting it
-slightly wrong. Now widgets read colors, spacing, radii, and typography from a shared set of
-tokens through helpers like `context.colors` and `context.spacing`. I can change a theme in
-one place without hunting through widgets for hex codes.
+I used to start every Flutter project by copying the last project's theme file and getting
+something slightly wrong. Now the kit keeps colors, spacing, corner radii, and text styles
+in one place. Widgets use helpers like `context.colors` and `context.spacing`, so I can
+change the theme without hunting through widgets for hex codes.
 
-The [repository][kit] includes a runnable example in `example/` and a roadmap in `PLAN.md`. It's licensed under MIT.
+The [kit][kit] is MIT-licensed. You can try it in `example/` and see what's next in `PLAN.md`.
 
 </details>
-
-## Tech stack
-
-| Area | Technologies |
-| --- | --- |
-| **Mobile** | Flutter, Dart, BLoC, GoRouter, Clean Architecture |
-| **Data** | GraphQL, REST, Dio, SQLite, Drift, Firebase |
-| **Native** | Kotlin, Swift, SwiftUI, NFC, Flutter platform channels |
-| **Observability** | Self-hosted Grafana, network and business event logging |
-| **Delivery** | GitHub Actions, Fastlane, App Store Connect, Google Play Console |
-
-### How I use AI
-
-I take on responsibilities that typically sit with a product team. I use **Claude Design**
-and **Claude Artifacts** to define business workflows, design user interfaces, and refine
-the user experience through interactive prototypes before building features in Flutter.
-
-I connected **Claude Code** to a **local MCP server** to manage tasks from my development
-environment. I also use project-specific skills to review pull requests, catch regressions,
-and draft release notes. When reviewing payment changes, I check how the code handles
-timeouts and retries.
 
 ## Education
 
