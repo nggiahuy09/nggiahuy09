@@ -21,8 +21,11 @@ phone loses its connection before the response arrives.
 **Mobile Developer** &nbsp;·&nbsp; Mar 2025 – Present
 
 I work on both sides of a business trip, from the employee's travel request in Xperise to the
-driver collecting the fare in XPay. I take features from Figma handoff through release and
-investigate issues in production.
+driver collecting the fare in XPay. I take features from Figma handoff through release.
+
+I built a network logging service for **Xperise and XPay** and deployed **Grafana** to
+investigate production issues. I compare API response times and status codes with business
+events, device details, and app versions to trace failed payments and missed ride requests.
 
 #### Xperise · Corporate travel and expenses
 
@@ -87,7 +90,19 @@ The [repository][kit] includes a runnable example in `example/` and a roadmap in
 | **Mobile** | Flutter, Dart, BLoC, GoRouter, Clean Architecture |
 | **Data** | GraphQL, REST, Dio, SQLite, Drift, Firebase |
 | **Native** | Kotlin, Swift, SwiftUI, NFC, Flutter platform channels |
+| **Observability** | Self-hosted Grafana, network and business event logging |
 | **Delivery** | GitHub Actions, Fastlane, App Store Connect, Google Play Console |
+
+### How I use AI
+
+I take on responsibilities that typically sit with a product team. I use **Claude Design**
+and **Claude Artifacts** to define business workflows, design user interfaces, and refine
+the user experience through interactive prototypes before building features in Flutter.
+
+I connected **Claude Code** to a **local MCP server** to manage tasks from my development
+environment. I also use project-specific skills to review pull requests, catch regressions,
+and draft release notes. When reviewing payment changes, I check how the code handles
+timeouts and retries.
 
 ## Education
 
