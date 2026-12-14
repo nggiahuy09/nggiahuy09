@@ -1,3 +1,7 @@
+<p align="right">
+  <a href="./README.vi.md" title="Xem bản tiếng Việt"><img alt="Tiếng Việt" src="https://img.shields.io/badge/VI-Ti%E1%BA%BFng%20Vi%E1%BB%87t-D97757?style=flat-square&amp;labelColor=262624" /></a>
+</p>
+
 <h1 align="center">Nguyen Gia Huy</h1>
 
 <p align="center">
