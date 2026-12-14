@@ -24,22 +24,30 @@
 - Integrated P2C2P checkout and OTP verification. Safe retries and reconciliation helped cut **payment failures by about 20%**.
 - Built multi-destination trip planning, hotel booking, and car rental with policy checks and cost center allocation.
 - Implemented booking approvals, mileage claims, and multi-currency expense reviews.
+- Blocked overlapping hotel bookings and flagged room rate changes before final approval.
+- Added location search, fare quotes, and advance ride scheduling.
 
 #### XPay · Merchant payments and ride dispatch
 
 - Implemented card payments via NFC, QR, and manual entry, plus refunds and rate-limit handling.
 - Built QR payments for corporate wallets across XPay and Xperise.
+- Automated access token renewal while the app is in the foreground.
+- Added driver availability controls, route estimates, and a Google Maps shortcut to the dispatch map.
 - Added ride alerts and logged GPS status and notification permissions to diagnose missed requests.
 
 #### [XPay Payment SDK](https://github.com/nggiahuy09/xpay-payment-sdk) · Partner checkout
 
 - Built a Flutter checkout SDK with five card entry methods, OTP or PIN verification, and idempotent retries.
+- Added a checkout status check to skip payment for paid, closed, or cancelled rides.
+- Implemented automatic session renewal and recovery for failed payments, including escalation to XPay support.
 - Packaged the SDK as an **Android AAR** and a **Swift package** for iOS.
 
 #### XPAY Card Kit · Android NFC
 
 - Built a MIFARE Classic 1K card personalization app using Flutter, Kotlin, and platform channels.
 - Reduced NFC taps **from two to one** with QR scanning. Added chip ID checks and write verification.
+- Wrote regression tests for card swaps, partial writes, and data mismatches.
+- Automated Flutter analysis, tests, and signed APK builds for staging and production with GitHub Actions.
 
 ### Vi Dieu Technology
 
